@@ -1,0 +1,6 @@
+config_local.py
+*.pdf
+*.jpg
+__pycache__/
+*.pyc
+.env

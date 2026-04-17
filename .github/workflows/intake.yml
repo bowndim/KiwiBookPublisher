@@ -1,0 +1,32 @@
+name: Book Intake
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"   # every 2 hours
+  workflow_dispatch:          # manual trigger button in GitHub UI
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run book intake
+        env:
+          GMAIL_ADDRESS:      ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALLOWED_SENDER:     ${{ secrets.ALLOWED_SENDER }}
+          ANTHROPIC_API_KEY:  ${{ secrets.ANTHROPIC_API_KEY }}
+          WP_URL:             ${{ secrets.WP_URL }}
+          WP_USER:            ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD:    ${{ secrets.WP_APP_PASSWORD }}
+          WP_BOOKS_PARENT:    ${{ secrets.WP_BOOKS_PARENT }}
+        run: python email_intake.py

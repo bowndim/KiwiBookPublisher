@@ -1,0 +1,4 @@
+pypdf>=3.9
+pymupdf>=1.24
+anthropic>=0.40
+requests>=2.32
